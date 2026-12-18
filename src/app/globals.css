@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Brand palette taken from the Thandanani Funerals logo */
+@theme {
+  --color-night: #16203a;
+  --color-cream: #ffffff;
+  --color-sand: #f4f7fb;
+  --color-ink: #16203a;
+  --color-muted: #5a6478;
+
+  --color-navy: #243f9c;
+  --color-cyan: #2bcfd0;
+  --color-gold: #ffc400;
+  --color-flame: #ff4a1c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-exo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility text-gradient-cool {
+  background-image: linear-gradient(90deg, var(--color-navy), var(--color-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-warm {
+  background-image: linear-gradient(90deg, var(--color-gold), var(--color-flame));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-warm {
+  background-image: linear-gradient(90deg, var(--color-gold), var(--color-flame));
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(90deg, var(--color-navy), var(--color-cyan), var(--color-gold), var(--color-flame));
+}
+
+@utility bg-gradient-cool {
+  background-image: linear-gradient(90deg, var(--color-navy), var(--color-cyan));
 }
